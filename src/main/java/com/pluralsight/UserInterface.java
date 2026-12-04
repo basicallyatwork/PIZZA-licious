@@ -27,7 +27,46 @@ public class UserInterface {
 
     // ================= ORDER SCREEN =================
     private void orderScreen() {
-        System.out.println("Order screen coming soon!");   // we build this in Part 8
+        boolean ordering = true;
+        while (ordering) {
+            System.out.println("\n=== Your Order ===");
+            if (order.isEmpty()) {
+                System.out.println("(nothing yet)");
+            } else {
+                // Items print in the order they were added, newest last
+                for (OrderItem item : order.getItems()) {
+                    System.out.println("- " + item.getDescription());
+                }
+                System.out.printf("Running total: $%.2f%n", order.getTotal());
+            }
+
+            System.out.println("\n1) Add Pizza");
+            System.out.println("2) Add Drink");
+            System.out.println("3) Add Garlic Knots");
+            System.out.println("4) Checkout");
+            System.out.println("0) Cancel Order");
+            int choice = promptInt("Choose an option: ", 0, 4);
+
+            switch (choice) {
+                case 1:
+                    System.out.println("Add Pizza coming soon!");      // Part 9
+                    break;
+                case 2:
+                    System.out.println("Add Drink coming soon!");      // Part 10
+                    break;
+                case 3:
+                    System.out.println("Garlic Knots coming soon!");   // Part 10
+                    break;
+                case 4:
+                    System.out.println("Checkout coming soon!");       // Part 11
+                    break;
+                case 0:
+                    order = null;
+                    System.out.println("Order cancelled.");
+                    ordering = false;
+                    break;
+            }
+        }
     }
 
     // ================= HELPER METHODS =================
