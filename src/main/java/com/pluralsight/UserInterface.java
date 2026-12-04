@@ -14,6 +14,8 @@ public class UserInterface {
             "tomatoes", "spinach", "basil", "pineapple", "anchovies"};
     private static final String[] SAUCES = {"marinara", "alfredo", "pesto", "bbq", "buffalo", "olive oil"};
     private static final String[] SIDES = {"red pepper", "parmesan"};
+    private static final String[] DRINK_SIZES = {"Small", "Medium", "Large"};
+    private static final String[] DRINK_FLAVORS = {"Coke", "Sprite", "Lemonade", "Iced Tea", "Water"};
 
     // ================= HOME SCREEN =================
     public void display() {
@@ -61,13 +63,17 @@ public class UserInterface {
                     addPizza();
                     break;
                 case 2:
-                    System.out.println("Add Drink coming soon!");      // Part 10
+                    addDrink();
                     break;
                 case 3:
-                    System.out.println("Garlic Knots coming soon!");   // Part 10
+                    order.addItem(new GarlicKnots());
+                    System.out.println("Garlic knots added!");
                     break;
                 case 4:
-                    System.out.println("Checkout coming soon!");       // Part 11
+                    // checkout returns true when the order is finished (confirmed or cancelled)
+                    if (checkout()) {
+                        ordering = false;
+                    }
                     break;
                 case 0:
                     order = null;
@@ -141,6 +147,45 @@ public class UserInterface {
                 System.out.println(name + " added.");
             }
         }
+    }
+
+    // ================= ADD DRINK =================
+    private void addDrink() {
+        System.out.println("\n--- Add a Drink ---");
+        System.out.println("Size: 1) Small $2.00  2) Medium $2.50  3) Large $3.00");
+        int sizeChoice = promptInt("Choose a size: ", 1, 3);
+
+        System.out.println("Flavor:");
+        int flavorChoice = chooseFromList(DRINK_FLAVORS, false);
+
+        Drink drink = new Drink(DRINK_SIZES[sizeChoice - 1], DRINK_FLAVORS[flavorChoice - 1]);
+        order.addItem(drink);
+        System.out.println("Added: " + drink.getDescription());
+    }
+
+    // ================= CHECKOUT =================
+    // Returns true if the order is done (confirmed or cancelled), false to keep ordering
+    private boolean checkout() {
+        if (!order.isValid()) {
+            System.out.println("\nYour order is empty. Add a pizza, or if no pizza, a drink or garlic knots.");
+            return false;
+        }
+
+        System.out.println("\n=== Checkout ===");
+        System.out.print(order.getOrderDetails());
+        System.out.println("\n1) Confirm");
+        System.out.println("0) Cancel");
+        int choice = promptInt("Choose an option: ", 0, 1);
+
+        if (choice == 1) {
+            ReceiptWriter receiptWriter = new ReceiptWriter();
+            receiptWriter.saveReceipt(order);
+            System.out.println("Thank you for your order!");
+        } else {
+            System.out.println("Order cancelled.");
+        }
+        order = null;
+        return true;
     }
 
     // ================= HELPER METHODS =================
