@@ -1,7 +1,7 @@
 package com.pluralsight;
 
 public class Drink implements OrderItem {
-    private String size;    // Small, Medium, Large
+    private String size;    // Small, Medium or Large
     private String flavor;
 
     public Drink(String size, String flavor) {
@@ -17,6 +17,7 @@ public class Drink implements OrderItem {
         return flavor;
     }
 
+    // price only depends on the size
     @Override
     public double getPrice() {
         if (size.equalsIgnoreCase("Small")) {
@@ -28,6 +29,7 @@ public class Drink implements OrderItem {
         }
     }
 
+    // like "Medium Coke drink - $2.50"
     @Override
     public String getDescription() {
         return String.format("%s %s drink - $%.2f", size, flavor, getPrice());

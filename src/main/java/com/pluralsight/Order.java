@@ -2,7 +2,9 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 
+// holds everything the customer adds
 public class Order {
+    // one list for pizzas, drinks and knots since theyre all OrderItems
     private ArrayList<OrderItem> items;
 
     public Order() {
@@ -10,7 +12,7 @@ public class Order {
     }
 
     public void addItem(OrderItem item) {
-        items.add(item);   // adds to the end, so the newest item shows last
+        items.add(item);   // goes to the end so newest shows last
     }
 
     public ArrayList<OrderItem> getItems() {
@@ -21,13 +23,13 @@ public class Order {
         return items.isEmpty();
     }
 
-    // Rule: 0 pizzas is OK only if they bought a drink or garlic knots.
-    // The only things you can add are pizzas, drinks and knots,
-    // so the order is valid as long as it has at least one item.
+    // rule says if no pizza they gotta get a drink or knots
+    // those are the only 3 things you can add so it just cant be empty
     public boolean isValid() {
         return !items.isEmpty();
     }
 
+    // adds up every item, each one knows its own price
     public double getTotal() {
         double total = 0;
         for (OrderItem item : items) {
@@ -36,7 +38,7 @@ public class Order {
         return total;
     }
 
-    // Used for both the checkout screen and the receipt file
+    // builds the order text once so checkout and the receipt match
     public String getOrderDetails() {
         String text = "";
         int number = 1;

@@ -2,17 +2,18 @@ package com.pluralsight;
 
 import java.util.ArrayList;
 
+// a pizza is an OrderItem so it can go in the order with drinks and knots
 public class Pizza implements OrderItem {
     private int size;            // 8, 12 or 16
-    private String crust;        // thin, regular, thick, cauliflower
+    private String crust;        // thin, regular, thick or cauliflower
     private boolean stuffedCrust;
     private ArrayList<Topping> toppings;
 
     public Pizza(int size, String crust) {
         this.size = size;
         this.crust = crust;
-        this.stuffedCrust = false;
-        this.toppings = new ArrayList<>();
+        this.stuffedCrust = false;          // no stuffed crust unless they ask
+        this.toppings = new ArrayList<>();  // starts with no toppings
     }
 
     public void addTopping(Topping topping) {
@@ -39,6 +40,7 @@ public class Pizza implements OrderItem {
         return toppings;
     }
 
+    // price of just the pizza before toppings
     private double getBasePrice() {
         if (size == 8) {
             return 8.50;
@@ -49,6 +51,8 @@ public class Pizza implements OrderItem {
         }
     }
 
+    // my favorite part - the pizza doesnt care what kind of topping it is
+    // it just asks each one for its price and they figure it out themselves
     @Override
     public double getPrice() {
         double total = getBasePrice();
@@ -58,9 +62,10 @@ public class Pizza implements OrderItem {
         return total;
     }
 
+    // what shows on the order screen and the receipt
     @Override
     public String getDescription() {
-        String text = size + "\" " + crust + " crust pizza";
+        String text = size + "\" " + crust + " crust pizza";   // \" puts the inch mark in
         if (stuffedCrust) {
             text += " (stuffed crust)";
         }
@@ -69,6 +74,8 @@ public class Pizza implements OrderItem {
         if (toppings.isEmpty()) {
             text += "\n      no toppings";
         }
+
+        // each topping on its own line, only show a price if it costs something
         for (Topping topping : toppings) {
             double price = topping.getPrice(size);
             if (price > 0) {

@@ -6,7 +6,7 @@ public class UserInterface {
     private Scanner scanner = new Scanner(System.in);
     private Order order;
 
-    // Menu options (from the price sheet)
+    // all the menu options straight from the price sheet
     private static final String[] CRUSTS = {"thin", "regular", "thick", "cauliflower"};
     private static final String[] MEATS = {"pepperoni", "sausage", "ham", "bacon", "chicken", "meatball"};
     private static final String[] CHEESES = {"mozzarella", "parmesan", "ricotta", "goat cheese", "feta"};
@@ -17,7 +17,7 @@ public class UserInterface {
     private static final String[] DRINK_SIZES = {"Small", "Medium", "Large"};
     private static final String[] DRINK_FLAVORS = {"Coke", "Sprite", "Lemonade", "Iced Tea", "Water"};
 
-    // ================= HOME SCREEN =================
+    // home screen - keeps running till they hit 0
     public void display() {
         boolean running = true;
         while (running) {
@@ -27,7 +27,7 @@ public class UserInterface {
             int choice = promptInt("Choose an option: ", 0, 1);
 
             if (choice == 1) {
-                order = new Order();
+                order = new Order();   // fresh order every time
                 orderScreen();
             } else {
                 running = false;
@@ -36,7 +36,7 @@ public class UserInterface {
         }
     }
 
-    // ================= ORDER SCREEN =================
+    // order screen - shows what they got so far then the menu
     private void orderScreen() {
         boolean ordering = true;
         while (ordering) {
@@ -44,7 +44,7 @@ public class UserInterface {
             if (order.isEmpty()) {
                 System.out.println("(nothing yet)");
             } else {
-                // Items print in the order they were added, newest last
+                // newest stuff shows at the bottom
                 for (OrderItem item : order.getItems()) {
                     System.out.println("- " + item.getDescription());
                 }
@@ -66,16 +66,18 @@ public class UserInterface {
                     addDrink();
                     break;
                 case 3:
+                    // nothing to pick for knots so just add it
                     order.addItem(new GarlicKnots());
                     System.out.println("Garlic knots added!");
                     break;
                 case 4:
-                    // checkout returns true when the order is finished (confirmed or cancelled)
+                    // only leave if they confirmed or cancelled
                     if (checkout()) {
                         ordering = false;
                     }
                     break;
                 case 0:
+                    // throw the order away and go back home
                     order = null;
                     System.out.println("Order cancelled.");
                     ordering = false;
@@ -84,13 +86,13 @@ public class UserInterface {
         }
     }
 
-    // ================= ADD PIZZA =================
+    // walks them through building the pizza
     private void addPizza() {
         System.out.println("\n--- Build Your Pizza ---");
 
         System.out.println("Select your crust:");
         int crustChoice = chooseFromList(CRUSTS, false);
-        String crust = CRUSTS[crustChoice - 1];
+        String crust = CRUSTS[crustChoice - 1];   // -1 cause arrays start at 0
 
         System.out.println("Pizza size:");
         System.out.println("1) Personal 8\"");
@@ -108,6 +110,7 @@ public class UserInterface {
 
         Pizza pizza = new Pizza(size, crust);
 
+        // same method for every topping type
         addToppings(pizza, "Meat", MEATS);
         addToppings(pizza, "Cheese", CHEESES);
         addToppings(pizza, "Other toppings", REGULAR_TOPPINGS);
@@ -120,7 +123,7 @@ public class UserInterface {
         System.out.println("\nAdded: " + pizza.getDescription());
     }
 
-    // Lets the user keep picking toppings from one category until they choose 0
+    // they keep picking toppings till they hit 0
     private void addToppings(Pizza pizza, String category, String[] options) {
         boolean picking = true;
         while (picking) {
@@ -132,6 +135,7 @@ public class UserInterface {
             } else {
                 String name = options[choice - 1];
 
+                // makes the right kind of topping so the price comes out right
                 if (category.equals("Sauce")) {
                     pizza.addTopping(new Sauce(name));
                 } else {
@@ -149,7 +153,7 @@ public class UserInterface {
         }
     }
 
-    // ================= ADD DRINK =================
+    // pick a size and flavor
     private void addDrink() {
         System.out.println("\n--- Add a Drink ---");
         System.out.println("Size: 1) Small $2.00  2) Medium $2.50  3) Large $3.00");
@@ -163,9 +167,10 @@ public class UserInterface {
         System.out.println("Added: " + drink.getDescription());
     }
 
-    // ================= CHECKOUT =================
-    // Returns true if the order is done (confirmed or cancelled), false to keep ordering
+    // shows the full order and total, then confirm or cancel
+    // true = done with this order, false = go back and keep ordering
     private boolean checkout() {
+        // cant check out with nothing in the order
         if (!order.isValid()) {
             System.out.println("\nYour order is empty. Add a pizza, or if no pizza, a drink or garlic knots.");
             return false;
@@ -178,6 +183,7 @@ public class UserInterface {
         int choice = promptInt("Choose an option: ", 0, 1);
 
         if (choice == 1) {
+            // saves the receipt file
             ReceiptWriter receiptWriter = new ReceiptWriter();
             receiptWriter.saveReceipt(order);
             System.out.println("Thank you for your order!");
@@ -188,9 +194,9 @@ public class UserInterface {
         return true;
     }
 
-    // ================= HELPER METHODS =================
+    // ---------- helpers ----------
 
-    // Prints a numbered list and returns the number the user picked
+    // prints the list with numbers and gives back what they picked
     private int chooseFromList(String[] options, boolean allowZero) {
         for (int i = 0; i < options.length; i++) {
             System.out.println((i + 1) + ") " + options[i]);
@@ -202,7 +208,8 @@ public class UserInterface {
         return promptInt("Choose: ", 1, options.length);
     }
 
-    // Keeps asking until the user types a whole number between min and max
+    // keeps asking till they type a real number in the range
+    // so the app doesnt crash if they type letters
     private int promptInt(String message, int min, int max) {
         while (true) {
             System.out.print(message);
@@ -213,12 +220,13 @@ public class UserInterface {
                     return number;
                 }
             } catch (NumberFormatException e) {
-                // not a number, fall through and ask again
+                // not a number, just ask again
             }
             System.out.println("Please enter a number from " + min + " to " + max + ".");
         }
     }
 
+    // only takes y/yes or n/no
     private boolean promptYesNo(String message) {
         while (true) {
             System.out.print(message);

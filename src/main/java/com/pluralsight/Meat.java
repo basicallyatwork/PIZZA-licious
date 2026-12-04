@@ -3,9 +3,10 @@ package com.pluralsight;
 public class Meat extends Topping {
 
     public Meat(String name, boolean extra) {
-        super(name, extra);
+        super(name, extra);   // Topping handles the name and extra
     }
 
+    // price goes up with size, and extra meat costs a little more on top
     @Override
     public double getPrice(int size) {
         double price;

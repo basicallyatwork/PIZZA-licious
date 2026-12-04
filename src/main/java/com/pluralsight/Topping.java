@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+// every topping has a name and can be extra
 public abstract class Topping {
     private String name;
     private boolean extra;
@@ -17,8 +18,10 @@ public abstract class Topping {
         return extra;
     }
 
+    // Meat, Cheese, etc each have to write this themselves
     public abstract double getPrice(int size);
 
+    // shows "pepperoni (extra)" if they asked for extra
     @Override
     public String toString() {
         if (extra) {
