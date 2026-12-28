@@ -1,6 +1,6 @@
-# 🍕 PIZZA-licious
+# PIZZA-licious
 
-Hey! This is my Capstone 2 project for Year Up United. It's a point of sale (POS) app for a pizza shop called PIZZA-licious. Right now the shop takes orders on paper, so I built a Java app that runs in the terminal and lets a customer build their order step by step.
+Hey! This is my project. It's a point of sale (POS) app for a pizza shop called PIZZA-licious. Right now the shop takes orders on paper, so I built a Java app that runs in the terminal and lets a customer build their order step by step.
 
 ## What it does
 
